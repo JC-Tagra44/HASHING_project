@@ -1,0 +1,45 @@
+CREATE DATABASE IF NOT EXISTS lab8 CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE lab8;
+
+-- Admins table
+CREATE TABLE IF NOT EXISTS admins (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  username VARCHAR(100) NOT NULL UNIQUE,
+  password VARCHAR(255) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Plain online_friends table
+CREATE TABLE IF NOT EXISTS online_friends (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(255) NOT NULL,
+  gender ENUM('Male','Female','Other') DEFAULT 'Other',
+  age INT DEFAULT 0,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Single table for all hashed data related to a friend
+CREATE TABLE IF NOT EXISTS md5 (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  friend_id INT NOT NULL,
+  number_md5 VARCHAR(64) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (friend_id) REFERENCES online_friends(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS sha256 (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  friend_id INT NOT NULL,
+  address_sha256 VARCHAR(128) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (friend_id) REFERENCES online_friends(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS bcrypt (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  friend_id INT NOT NULL,
+  email_bcrypt VARCHAR(255) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (friend_id) REFERENCES online_friends(id) ON DELETE CASCADE
+);
+
